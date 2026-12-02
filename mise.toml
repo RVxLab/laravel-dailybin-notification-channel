@@ -11,6 +11,7 @@ php = {
     # For the moment, macOS uses Herd
     os = ["linux"]
 }
+gh = "2.106.0"
 
 [tasks.init]
 description = "Initialize the project"
