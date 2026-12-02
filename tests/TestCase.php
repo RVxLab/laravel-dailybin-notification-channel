@@ -20,7 +20,7 @@ abstract class TestCase extends BaseTestCase
     protected function defineEnvironment($app)
     {
         tap($app['config'], function (Repository $config): void {
-            $config->set('service.dailybin.token', 'testtoken');
+            $config->set('services.dailybin.token', 'testtoken');
         });
     }
 }

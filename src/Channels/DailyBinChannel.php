@@ -6,7 +6,7 @@ namespace RVxLab\DailyBinNotificationChannel\Channels;
 
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\{Config, Http};
 use RVxLab\DailyBinNotificationChannel\Messages\DailyBinMessage;
 use Webmozart\Assert\Assert;
 
@@ -37,15 +37,16 @@ class DailyBinChannel
         /** @noinspection PhpConditionAlreadyCheckedInspection */
         Assert::isInstanceOf($message, DailyBinMessage::class);
 
-        /**
-         * @var PendingRequest $http
-         *
-         * @phpstan-ignore staticMethod.notFound (this is a macro)
-         */
-        $http = Http::dailyBin();
-
-        return $http
+        return $this->http()
             ->post('/mail', $message)
             ->throw();
+    }
+
+    private function http(): PendingRequest
+    {
+        return Http::baseUrl('https://api.dailybin.dev/v1')
+            ->contentType('application/json')
+            ->accept('application/json')
+            ->withToken(Config::string('services.dailybin.token'));
     }
 }

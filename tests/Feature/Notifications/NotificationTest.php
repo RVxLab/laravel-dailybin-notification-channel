@@ -34,6 +34,7 @@ it('can send a notification via an anonymous notification', function (): void {
         ->and($data['content'])->toBe("# Test Notification\n\nThis is a test notification!")
         ->and($data['source'])->toBe('Unit Tests')
         ->and($request->method())->toBe('POST')
+        ->and($request->hasHeader('Authorization', 'Bearer testtoken'))->toBeTrue()
         ->and($response->status())->toBe(202)
         ->and($response->json('submissionId'))->toBe('sub_abcdefghijklm');
 });
@@ -71,6 +72,7 @@ it('can send a notification via a notifiable object', function (): void {
         ->and($data['content'])->toBe("# Test Notification\n\nThis is a test notification!")
         ->and($data['source'])->toBe('Unit Tests')
         ->and($request->method())->toBe('POST')
+        ->and($request->hasHeader('Authorization', 'Bearer testtoken'))->toBeTrue()
         ->and($response->status())->toBe(202)
         ->and($response->json('submissionId'))->toBe('sub_abcdefghijklm');
 });
